@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Filmownik</title>
+  <meta name="description" content="Osobisty katalog filmów do obejrzenia i obejrzanych, z ocenami i statystykami.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikony/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="ikony/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Filmownik">
+
+  <link rel="preload" href="czcionki/roboto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Tu app.js wstawia aktualny ekran -->
+  <main id="ekran" tabindex="-1"></main>
+
+  <!-- Dolne menu, wypełniane w js/menu.js -->
+  <nav id="menu" aria-label="Główne menu"></nav>
+
+  <!-- Krótkie komunikaty, np. po dodaniu filmu -->
+  <div id="powiadomienie" role="status"></div>
+
+  <!-- Pytanie o potwierdzenie, np. przed usunięciem filmu -->
+  <dialog id="pytanie" aria-labelledby="pytanie-tytul" aria-describedby="pytanie-opis">
+    <form method="dialog">
+      <h2 id="pytanie-tytul"></h2>
+      <p id="pytanie-opis"></p>
+      <button class="przycisk-ostrzegawczy" value="tak"></button>
+      <button class="przycisk-cichy" value="nie" autofocus>Anuluj</button>
+    </form>
+  </dialog>
+
+  <noscript>Filmownik potrzebuje włączonego JavaScriptu.</noscript>
+</body>
+</html>
