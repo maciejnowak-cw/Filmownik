@@ -73,6 +73,12 @@ main:focus { outline: 0; }
     max(var(--margines), env(safe-area-inset-left));
 }
 
+/* Po uruchomieniu z ikony iOS rozmywa treść tuż pod paskiem statusu,
+   dlatego ekran zaczyna się tam niżej. */
+@media (display-mode: standalone) {
+  #ekran { padding-top: calc(env(safe-area-inset-top) + 28px); }
+}
+
 #ekran.ekran-statystyki { gap: 20px; }
 #ekran.ekran-film, #ekran.ekran-szukaj, #ekran.ekran-statystyki, #ekran.ekran-o-aplikacji { max-width: 600px; }
 
@@ -311,7 +317,7 @@ button:disabled { opacity: .5; }
 .film .wiecej { margin-top: 4px; min-width: 48px; text-align: left; }
 
 /* Linia do oderwania biletu z półokrągłymi wycięciami po bokach. */
-.perforacja { position: relative; height: 24px; overflow: hidden; margin: 0 -1px; }
+.perforacja { position: relative; height: 24px; overflow: hidden; margin: 0 -1px; pointer-events: none; }
 .perforacja::before {
   content: '';
   position: absolute;
