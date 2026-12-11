@@ -99,5 +99,10 @@ export function zapytaj(tytul, opis, potwierdzenie) {
     };
     okno.addEventListener('submit', (zdarzenie) => odpowiedz(zdarzenie.submitter?.value === 'tak'), nasluch);
     okno.addEventListener('cancel', () => odpowiedz(false), nasluch);
+    // Przejście na inny ekran, np. gestem wstecz, zamyka pytanie bez zgody.
+    addEventListener('hashchange', () => {
+      okno.close();
+      odpowiedz(false);
+    }, nasluch);
   });
 }
